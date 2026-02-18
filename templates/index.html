@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🏠 House Price Prediction</h1>
+
+    <form method="POST">
+        <input type="number" name="area" placeholder="Area" required>
+        <input type="number" name="bedrooms" placeholder="Bedrooms" required>
+        <input type="number" name="bathrooms" placeholder="Bathrooms" required>
+        <input type="number" name="parking" placeholder="Parking" required>
+        <input type="number" name="age" placeholder="Age" required>
+
+        <select name="location" required>
+            <option value="">Select Location</option>
+            <option value="1">Hyderabad</option>
+            <option value="2">Bangalore</option>
+            <option value="3">Chennai</option>
+            <option value="4">Mumbai</option>
+             <option value="5">Pune</option>
+            <option value="6">Delhi</option>
+             <option value="7">Kolkata</option>
+             <option value="8">Ahmedabad</option>
+             <option value="9">Surat</option>
+             <option value="10">vizag</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if predicted_price %}
+        <h2>💰 Price: ₹ {{ predicted_price }}</h2>
+    {% endif %}
+
+    <canvas id="priceChart"></canvas>
+</div>
+<script>
+const area = Number("{{ area|default(0) }}");
+const bedrooms = Number("{{ bedrooms|default(0) }}");
+const bathrooms = Number("{{ bathrooms|default(0) }}");
+const parking = Number("{{ parking|default(0) }}");
+const age = Number("{{ age|default(0) }}");
+
+new Chart(document.getElementById("priceChart"), {
+    type: "bar",
+    data: {
+        labels: ["Area","Bedrooms","Bathrooms","Parking","Age"],
+        datasets: [{
+            label: "Input Values",
+            data: [area, bedrooms, bathrooms, parking, age],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+
+</body>
+</html>
